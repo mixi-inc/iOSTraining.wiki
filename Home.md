@@ -4,6 +4,9 @@ iOSアプリ開発の基礎知識と実務スキルを身に付けるトレー�
 このトレーニングコースは、下記のカリキュラムで構成されています。カリキュラムは予告無く変更される場合があります。
 なお、本カリキュラムは iPhone simulator で確認できる範囲のものになっております。
 
+0. はじめに
+ 1. [iOSについて](https://github.com/mixi-inc/iOSTraining/wiki/0.1-iOS%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
+ 2. [Xcode最初のステッフ](https://github.com/mixi-inc/iOSTraining/wiki/0.2-Xcode%E6%9C%80%E5%88%9D%E3%81%AE%E3%82%B9%E3%83%86%E3%83%83%E3%83%95%E3%82%9A)
 1. 導入
  1. [Objective C の基礎](https://github.com/mixi-inc/iOSTraining/wiki/1.1-Objective-C-%E3%81%AE%E5%9F%BA%E7%A4%8E)
  2. [メモリ管理](https://github.com/mixi-inc/iOSTraining/wiki/1.2-%E3%83%A1%E3%83%A2%E3%83%AA%E7%AE%A1%E7%90%86)
