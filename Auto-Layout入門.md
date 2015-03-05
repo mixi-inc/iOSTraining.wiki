@@ -103,6 +103,15 @@ widthやheightのようにあるview単体にかかってくる制約につい�
 viewを配置したり、制約を追加するとここにその制約が表示されます。このとき青と紫のアイコンがあると思いますが、青はユーザーが設定した制約、紫はInterface Builderが自動的に補完した制約となります。
 これは、制約をいくつか追加してもviewが一意に決められないといった場合に挿入されます。
 
+#### プレビュー
+Xcode6からstoryboardに配置したAutolayoutを各画面サイズで確認できるプレビュー機能がつきました。
+
+画面を分割してAssistant Editorを表示した上で、Assistant Editor の上部メニューから Preview -> storyboarと選択します。
+![DEMO](https://raw.github.com/mixi-inc/iOSTraining/master/Doc/Images/Studying-Auto-Layout/liveRendering_01.png)
+
+すると次の画面のように画面ごとのライブプレビューを表示することができます。画面サイズの追加は下部にあるボタンからできます。
+![DEMO](https://raw.github.com/mixi-inc/iOSTraining/master/Doc/Images/Studying-Auto-Layout/liveRendering_02.png)
+
 ### どのように制約が適用されるか 2
 
 もう少し、制約が適用される例を紹介します。図のようにUIButtonを二つ並べて配置します。この時に以下のように制約を追加します。
@@ -139,6 +148,24 @@ Auto Layoutで加えることのできる制約には不等号も用いること
 
 ![DEMO](https://raw.github.com/mixi-inc/iOSTraining/master/Doc/Images/Studying-Auto-Layout/demo6.png)
 
+
+コンテンツの中身に応じてViewの大きさを変える
+
+UILabelに表示するテキストを動的に変える場合、そのUILabelをテキストの中身に応じて書き換えたい場合のAutolayoutの設定方法について解説します。
+
+![DEMO](https://raw.github.com/mixi-inc/iOSTraining/master/Doc/Images/Studying-Auto-Layout/adaptive_label.png)
+
+UIButtonやUILabelを適当に配置します。またUILabelが下がった時にその下のViewも下がることを確認するための確認用のViewも配置します。
+
+UILabelには **上下左右のマージンに関する制約** を追加します。
+(このレイアウトをXcode6/iOS8.1 SDK で再現するには高さや幅に関する制約は不要でした)
+
+![DEMO](https://raw.github.com/mixi-inc/iOSTraining/master/Doc/Images/Studying-Auto-Layout/adaptive_1.png)
+
+次にUILabelのlinesを0にします。UILabelのlinesを0にすることで最大の行数を無限にすることができます。
+こうすることで、ラベルに入れるテキストを入れ替えたらラベルの高さが変えることができます。
+
+![DEMO](https://raw.github.com/mixi-inc/iOSTraining/master/Doc/Images/Studying-Auto-Layout/adaptive_2.png)
 
 ### Auto Layoutを使う時の注意点
 Auto Layoutは表現力があり強力ですが、いくつか利用する上で注意しないとならない点があります。
