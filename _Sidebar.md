@@ -67,5 +67,6 @@
 13. 付録
  1. [Tips of Xcode](https://github.com/mixi-inc/iOSTraining/wiki/Tips-of-Xcode)
  2. [Auto Layout 入門](https://github.com/mixi-inc/iOSTraining/wiki/Auto-Layout%E5%85%A5%E9%96%80)
+ 3. [Auto Layout ドリル](https://github.com/mixi-inc/iOSTraining/wiki/Auto-Layout-%E3%83%89%E3%83%AA%E3%83%AB)
 
 [Edit sidebar](https://github.com/mixi-inc/iOSTraining/wiki/_Sidebar/_edit)
