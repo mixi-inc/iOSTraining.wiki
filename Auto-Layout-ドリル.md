@@ -1,6 +1,6 @@
 このページはAutoLayoutのレイアウトを実際にやってみる演習問題を集めたページです
 動作環境はXcode6.1 を想定しています。
-回答の詳細はサンプルプロジェクト()をご覧ください
+回答の詳細はサンプルプロジェクト([SampleProjects/AutoLayout/AutoLayoutDrill](https://github.com/mixi-inc/iOSTraining/tree/master/SampleProjects/AutoLayout/AutoLayoutDrill))をご覧ください
 
 ## 中央に配置
 #### 問題
