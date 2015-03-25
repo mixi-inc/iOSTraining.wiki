@@ -67,7 +67,7 @@ CGRect rect = [string boundingRectWithSize:maxSize
 NSLog(@"%@", NSStringFromCGRect(rect)); // {{0, 0}, {306, 101.405}}
 ```
 
-出力結果は、NSStringを描画する最小のサイズになります。UILabelなどのサイズを決める時はceilを使って切り上げます.
+出力結果は、NSStringを描画する最小のサイズになります。UILabelなどのサイズを決める時はceilを使って切り上げます。
 
 ```objc
 sizeOfString.width = ceil(rect.size.width);
