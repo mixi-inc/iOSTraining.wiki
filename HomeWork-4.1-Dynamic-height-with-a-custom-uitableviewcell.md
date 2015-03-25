@@ -34,6 +34,49 @@ sampleData.plist
 これを読み込んで NSArray オブジェクトを生成することが出来ます。どのように生成するか調べてみましょう。
 
 ## 文字列から高さを計算する
+
+NSStringのインスタンスメソッド 
+
+```objc
+- (CGRect)boundingRectWithSize:(CGSize)size
+                       options:(NSStringDrawingOptions)options
+                    attributes:(NSDictionary *)attributes
+                       context:(NSStringDrawingContext *)context
+```
+
+ を用います。(ドキュメントはこちら[`- (CGRect)boundingRectWithSize:options:attributes:context:`](https://developer.apple.com/library/prerelease/ios/documentation/UIKit/Reference/NSString_UIKit_Additions/index.html#//apple_ref/occ/instm/NSString/boundingRectWithSize:options:attributes:context:))
+
+引数には以下のように指定します。
+
+* `size` : NSStringを描画する最大サイズ. 横幅を固定して縦をできるだけ伸ばす場合は `size.width = "固定値"; size.height = CGFLOAT_MAX;` のように指定します。
+* `options` : NSStringを描画するときに利用するオプションです。複数行のテキストを描画する際は `NSStringDrawingUsesLineFragmentOrigin ` を指定します。
+* `attrs` にはNSStringを描画するときに用いるattributeを指定します。(サイズや、フォントなどが指定できます。詳細ははこちら[Attributed String Programming Guide](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/AttributedStrings/Articles/standardAttributes.html)をご覧ください)
+* `context` : 描画のスケールなどを指定するときに `NSStringDrawingContext` のインスタンスを渡します。
+
+##### 例)
+"夏目漱石：「ああ、ここにおれの進むべき道があった！ようやく掘り当てた！」こういう感投詞を心の底から叫び出される時、貴方がたははじめて心を安んずる事ができるのだろう。"という文字列をフォントサイズ17pt, 最大幅320pt で表示する際の高さを求めます
+
+```objc
+NSString *string = @"夏目漱石：「ああ、ここにおれの進むべき道があった！ようやく掘り当てた！」こういう感投詞を心の底から叫び出される時、貴方がたははじめて心を安んずる事ができるのだろう。";
+CGSize maxSize = CGSizeMake(320, CGFLOAT_MAX);
+NSDictionary *attribute = @{NSFontAttributeName: [UIFont systemFontOfSize:17.0]};
+CGRect rect = [string boundingRectWithSize:maxSize
+                                   options:NSStringDrawingUsesLineFragmentOrigin
+                                attributes:attribute
+                                   context:nil];
+NSLog(@"%@", NSStringFromCGRect(rect)); // {{0, 0}, {306, 101.405}}
+```
+
+出力結果は、NSStringを描画する最小のサイズになります。UILabelなどのサイズを決める時はceilを使って切り上げます.
+
+```objc
+sizeOfString.width = ceil(rect.size.width);
+sizeOfString.height = ceil(rect.size.height);
+NSLog(@"%@", NSStringFromCGSize(sizeOfString)); // {306, 102}
+```
+
+
+#### iOS6以前の場合は以下のメソッドを使います。
 ```objective-c
 - (CGSize)sizeWithFont:(UIFont *)font 
      constrainedToSize:(CGSize)size 
