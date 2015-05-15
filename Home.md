@@ -52,6 +52,7 @@ iOSアプリ開発の基礎知識と実務スキルを身に付けるトレー�
  2. [NSFileManager](https://github.com/mixi-inc/iOSTraining/wiki/7.2-NSFileManager)
  3. [Key Value Observing](https://github.com/mixi-inc/iOSTraining/wiki/7.3-Key-Value-Observing)
  4. [NSNotification、NSNotificationCenter を用いた通知](https://github.com/mixi-inc/iOSTraining/wiki/7.4-NSNotification%E3%80%81NSNotificationCenter-%E3%82%92%E7%94%A8%E3%81%84%E3%81%9F%E9%80%9A%E7%9F%A5)
+ 5. [UILocalNotification](https://github.com/mixi-inc/iOSTraining/wiki/7.5-UILocalNotification)
 8. Blocks, GCD
  1. [Blocks](https://github.com/mixi-inc/iOSTraining/wiki/8.1-Blocks)
  2. [GCD](https://github.com/mixi-inc/iOSTraining/wiki/8.2-Grand-Central-Dispatch)
